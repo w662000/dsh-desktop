@@ -16,7 +16,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release download "${{ github.event.release.tag_name || 'v0.2.0' }}" \
+          gh release download "${{ github.event.release.tag_name || 'v0.2.1' }}" \
             --repo "$GITHUB_REPOSITORY" \
             --pattern 'DSH-Setup-*.exe.part.*' \
             --dir parts
@@ -25,18 +25,19 @@ jobs:
       - name: Merge volumes and verify SHA256
         working-directory: parts
         run: |
-          cat DSH-Setup-0.2.0.exe.part.00.part \
-              DSH-Setup-0.2.0.exe.part.01.part \
-              DSH-Setup-0.2.0.exe.part.02.part \
-              DSH-Setup-0.2.0.exe.part.03.part \
-              DSH-Setup-0.2.0.exe.part.04.part > DeepSeek-Harness-Setup-0.2.0.exe
-          echo "c23182dce402f9c88f7ee0395273c75fc87a04787d6087970d146272bef5b603  DeepSeek-Harness-Setup-0.2.0.exe" | sha256sum -c -
-          ls -la DeepSeek-Harness-Setup-0.2.0.exe
+          cat DSH-Setup-0.2.1.exe.part.00.part \
+              DSH-Setup-0.2.1.exe.part.01.part \
+              DSH-Setup-0.2.1.exe.part.02.part \
+              DSH-Setup-0.2.1.exe.part.03.part \
+              DSH-Setup-0.2.1.exe.part.04.part \
+              DSH-Setup-0.2.1.exe.part.05.part > DeepSeek-Harness-Setup-0.2.1.exe
+          echo "e7a44cc830054c6f999901adc45666db2be5536e4ef4dd2a676ae7d7dc8954fc  DeepSeek-Harness-Setup-0.2.1.exe" | sha256sum -c -
+          ls -la DeepSeek-Harness-Setup-0.2.1.exe
 
       - name: Upload merged installer to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ github.event.release.tag_name || 'v0.2.0' }}"
-          gh release upload "$TAG" parts/DeepSeek-Harness-Setup-0.2.0.exe --clobber --repo "$GITHUB_REPOSITORY"
+          TAG="${{ github.event.release.tag_name || 'v0.2.1' }}"
+          gh release upload "$TAG" parts/DeepSeek-Harness-Setup-0.2.1.exe --clobber --repo "$GITHUB_REPOSITORY"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | [.name, .size, .state] | @tsv'

@@ -1,5 +1,14 @@
 {
   "dependencies": {
-    "@deepseek-ai/dsh": "^0.1.0-rc.6"
-  }
+    "@deepseek-ai/dsh": "0.2.3-alpha.4"
+  },
+  "allowScripts": [
+    "@deepseek-ai/dsh-session-persistence-sqlite",
+    "node-addon-require-builtin",
+    "koffi",
+    "node-pty",
+    "@google/genai",
+    "protobufjs",
+    "@deepseek-ai/dsh-subprocess-local"
+  ]
 }

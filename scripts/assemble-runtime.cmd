@@ -2,12 +2,16 @@
 rem ============================================================
 rem  组装 DSH 运行时：server/runtime/{node.exe, node_modules/@deepseek-ai/dsh}
 rem  构建前必跑。从本机全局环境复制，仓库不提交运行时二进制。
-rem  要求：node.exe >= 22.19（推荐 24.x）；全局已装 @deepseek-ai/dsh
+rem  要求：node.exe >= 24.22.3（dsh 0.2.3-alpha.4 的 undici 安全修复硬要求，
+rem        engines: ^24.22.3 || >=26.13.1）；全局已装 @deepseek-ai/dsh 0.2.3-alpha.4+
+rem  说明：本脚本产出「嵌套布局」（依赖收在 dsh/node_modules 内）；
+rem        仓库当前发行的 v0.2.1 也可直接复制一份已验证过的
+rem        安装目录 runtime（扁平布局，npm install 产物），两者均可运行。
 rem ============================================================
 setlocal enabledelayedexpansion
 set "RUNTIME_DIR=%~dp0..\server\runtime"
 
-echo [1/2] 复制 node.exe（从 PATH 查找）...
+echo [1/2] 复制 node.exe（从 PATH 查找，须 >= 24.22.3）...
 set "NODE_SRC="
 for /f "delims=" %%i in ('where node.exe 2^>nul') do (
   set "NODE_SRC=%%i"
@@ -15,7 +19,7 @@ for /f "delims=" %%i in ('where node.exe 2^>nul') do (
 )
 :got_node
 if not defined NODE_SRC (
-  echo [错误] PATH 上找不到 node.exe，请先安装 Node.js 22.19+ 或 24.x
+  echo [错误] PATH 上找不到 node.exe，请先安装 Node.js 24.22.3+
   exit /b 1
 )
 for /f "delims=" %%v in ('"%NODE_SRC%" --version') do set "NODE_VER=%%v"
