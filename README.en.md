@@ -7,11 +7,11 @@
 >
 > **The core value of this build: it bundles [DeepSeek Harness (dsh)](https://github.com/deepseek-ai/deepseek-harness) `0.2.3-alpha.4`**, fixing the fatal compatibility issues of the upstream wrapper under dsh 0.2.x.
 >
-> **🤖 Multi-agent teams out of the box**: this build additionally bundles the **Agent Teams multi-agent collaboration plugin** (`@nanmicoder/dsh-agent-teams`) — one lead agent orchestrating multiple member agents **working in parallel**, ready to use with zero configuration. See [below](#-multi-agent-team-agent-teams-bundled-in-this-build).
+> **🤖 Multi-agent team support**: this build is adapted for the **Agent Teams multi-agent collaboration plugin** (`@nanmicoder/dsh-agent-teams@0.1.32`, official support for dsh 0.2.3) — one lead agent orchestrating multiple member agents **working in parallel**. The installer does not bundle the plugin; after installing the desktop app, enable it with one command (see [below](#-multi-agent-team-agent-teams-supported-in-this-build)).
 
 [![Release](https://img.shields.io/badge/Download-v0.2.1-blue)](../../releases/download/v0.2.1/DeepSeek-Harness-Setup-0.2.1.exe)
 [![dsh](https://img.shields.io/badge/dsh-0.2.3--alpha.4-green)](https://www.npmjs.com/package/@deepseek-ai/dsh)
-[![Agent Teams](https://img.shields.io/badge/%F0%9F%A4%96_Agent--Teams-Multi--Agent_Bundled-8A2BE2)](#-multi-agent-team-agent-teams-bundled-in-this-build)
+[![Agent Teams](https://img.shields.io/badge/%F0%9F%A4%96_Agent--Teams-Supports_0.1.32-8A2BE2)](#-multi-agent-team-agent-teams-supported-in-this-build)
 [![Electron](https://img.shields.io/badge/Electron-43.4.0-orange)](https://www.electronjs.org/)
 [![Node](https://img.shields.io/badge/Node-24.22.3-brightgreen)](https://nodejs.org/)
 ![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?logo=windows11)
@@ -23,15 +23,19 @@
 This project wraps it into a **double-click Windows desktop app**:
 
 - Double-click the icon → the bundled dsh service starts automatically (`--port 0` dynamic port, no conflicts) → the window opens straight into the DSH UI
-- **Multi-agent teams out of the box**: the Agent Teams plugin is bundled — multiple agents work as a team in parallel (see next section)
+- **Multi-agent team support**: adapted for the Agent Teams plugin (one command to install, see next section) — multiple agents work as a team in parallel
 - Closing the window minimizes to the system tray (the background service keeps running); right-click the tray icon to quit fully
 - **Zero prerequisites**: the installer bundles Electron 43.4.0 + Node 24.22.3 + the complete dsh runtime — no Node.js, no terminal needed
 - **Shares `~/.dsh` with the CLI**: API keys, model settings, session history and installed plugins all carry over; both entry points can be mixed freely
 - First-run wizard for the API key (skipped automatically if already configured); one-click service restart on crash; NSIS installer in Chinese
 
-## 🤖 Multi-Agent Team (Agent Teams, bundled in this build)
+## 🤖 Multi-Agent Team (Agent Teams, supported in this build)
 
-This build ships with the [Agent Teams collaboration plugin](https://github.com/NanmiCoder/dsh-agent-teams) (`@nanmicoder/dsh-agent-teams@0.1.32`) **pre-installed in the web profile** — one of the most powerful collaboration plugins in the dsh ecosystem, ready to use with no extra download or configuration.
+This build is adapted for the [Agent Teams collaboration plugin](https://github.com/NanmiCoder/dsh-agent-teams) (`@nanmicoder/dsh-agent-teams@0.1.32`) — one of the most powerful collaboration plugins in the dsh ecosystem. **The installer does not bundle the plugin** (per dsh design, plugins live in your user profile, shared with the CLI). After installing the desktop app, install it with either method:/n/n```cmd
+dsh plugin --profile web install @nanmicoder/dsh-agent-teams
+```
+
+or from the in-app plugin market. Already installed it before? Upgrading the desktop app keeps your existing plugin and configuration.
 
 **What it does**: you state a task; the lead agent automatically breaks it into subtasks and dispatches multiple member agents that **work in parallel**, then consolidates the results into a single report. Great for:
 
@@ -66,7 +70,7 @@ The upstream wrappers (one-shot projects from Aug 2026) were last updated before
 | Item | Upstream DreamToRiver v0.1.1 | This build v0.2.1 |
 |---|---|---|
 | Bundled dsh kernel | 0.1.0-rc.6 | **0.2.3-alpha.4** (newest GitHub release 2026-12-05; requires Node >=24.22.3 per the 2026-11 undici security fix) |
-| **Multi-agent team** | none | ✅ **Agent Teams plugin bundled** (`@nanmicoder/dsh-agent-teams@0.1.32`), multi-agent collaboration out of the box |
+| **Multi-agent team** | none | ✅ Adapted for the Agent Teams plugin (`@nanmicoder/dsh-agent-teams@0.1.32`), one command to install, multi-agent collaboration |
 | Token auth adaptation | ❌ fixed URL, white screen on 0.2.x | ✅ `main.js` URL regex captures the full `?token=` address (unit-verified against both 0.1.x and 0.2.x output) |
 | Browser double-open | dsh opens the system browser | ✅ spawn adds `--no-open`, no double-open in a desktop shell |
 | Bundled Node | 24 (older minor) | 24.22.3 |
@@ -143,7 +147,7 @@ npm run dist        # output: dist/DeepSeek-Harness-Setup-<version>.exe
 
 - [DreamToRiver/deepseek-harness-desktop](https://github.com/DreamToRiver/deepseek-harness-desktop) — this project is a modification of its architecture and code; the core contributions (stdout URL parsing, tray, lifecycle management, NSIS wizard) are the original author's
 - [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) — the upstream agent runtime (MIT)
-- [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams) — the multi-agent team plugin (bundled in this build)
+- [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams) — the multi-agent team plugin (adapted in this build)
 - [huanshi2/dsh-desktop](https://github.com/huanshi2/dsh-desktop), [huangj17/deepseek-harness-desktop](https://github.com/huangj17/deepseek-harness-desktop) — sibling community projects, referenced during evaluation
 
 ## Licensing

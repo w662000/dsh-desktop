@@ -7,11 +7,11 @@
 >
 > **本版本的核心价值：内置 [DeepSeek Harness (dsh)](https://github.com/deepseek-ai/deepseek-harness) `0.2.3-alpha.4` 内核**，修复了上游在 dsh 0.2.x 下的致命兼容问题。
 >
-> **🤖 开箱即用多智能体团队**：本版额外内置 **Agent Teams 多智能体协作插件**（`@nanmicoder/dsh-agent-teams`）——一个队长 Agent 带多个成员 Agent **同时并行干活**，装完即用，零额外配置。详见[下文](#-多智能体团队agent-teams-本版内置)。
+> **🤖 多智能体团队支持**：适配 **Agent Teams 多智能体协作插件**（`@nanmicoder/dsh-agent-teams@0.1.32`，官方支持 dsh 0.2.3）——一个队长 Agent 带多个成员 Agent **同时并行干活**。安装包不捆绑插件，装好桌面版后一条命令安装即可（见[下文](#-多智能体团队agent-teams-本版支持)）。
 
 [![Release](https://img.shields.io/badge/Download-v0.2.1-blue)](../../releases/download/v0.2.1/DeepSeek-Harness-Setup-0.2.1.exe)
 [![dsh](https://img.shields.io/badge/dsh-0.2.3--alpha.4-green)](https://www.npmjs.com/package/@deepseek-ai/dsh)
-[![Agent Teams](https://img.shields.io/badge/%F0%9F%A4%96_Agent--Teams-%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%86%85%E7%BD%AE-8A2BE2)](#-多智能体团队agent-teams-本版内置)
+[![Agent Teams](https://img.shields.io/badge/%F0%9F%A4%96_Agent--Teams-%E6%94%AF%E6%8C%81_0.1.32-8A2BE2)](#-多智能体团队agent-teams-本版支持)
 [![Electron](https://img.shields.io/badge/Electron-43.4.0-orange)](https://www.electronjs.org/)
 [![Node](https://img.shields.io/badge/Node-24.22.3-brightgreen)](https://nodejs.org/)
 ![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?logo=windows11)
@@ -23,15 +23,21 @@
 本项目把它封装成**双击即用的 Windows 桌面应用**：
 
 - 双击图标 → 自动拉起内置 dsh 服务（`--port 0` 动态端口，永不冲突）→ 窗口直接进入 DSH 界面
-- **多智能体团队开箱即用**：内置 Agent Teams 插件，多个 Agent 组队并行工作（见下节）
+- **多智能体团队支持**：适配 Agent Teams 插件（一条命令安装，见下节），多个 Agent 组队并行工作
 - 关闭窗口最小化到系统托盘（后台服务继续运行），托盘右键完全退出
 - **零预装环境**：安装包内置 Electron 43.4.0 + Node 24.22.3 + dsh 完整运行时，不需要装 Node.js，不需要终端
 - **与命令行版共享 `~/.dsh`**：API Key、模型配置、会话历史、已装插件全部沿用，两个入口可混用
 - 首次启动引导配置 API Key（已配置过则自动跳过）；服务异常退出可一键"重新启动"；NSIS 中文安装向导
 
-## 🤖 多智能体团队（Agent Teams，本版内置）
+## 🤖 多智能体团队（Agent Teams，本版支持）
 
-本版在 web profile 中**预装了 [Agent Teams 多智能体协作插件](https://github.com/NanmiCoder/dsh-agent-teams)（`@nanmicoder/dsh-agent-teams@0.1.32`）**——这是 dsh 生态里最重量级的协作插件之一，装完即可使用，不需要额外下载或配置。
+本版适配 [Agent Teams 多智能体协作插件](https://github.com/NanmiCoder/dsh-agent-teams)（`@nanmicoder/dsh-agent-teams@0.1.32`）——dsh 生态里最重量级的协作插件之一。**安装包不捆绑该插件**（插件按 dsh 设计装在用户 profile，与命令行版共享），装好桌面版后用任一方式安装即可：
+
+```cmd
+dsh plugin --profile web install @nanmicoder/dsh-agent-teams
+```
+
+或在应用内「插件」页面从插件市场安装。已装过的用户升级桌面版后无需重装，原配置直接沿用。
 
 **它能做什么**：你说一个任务，队长（Lead）Agent 自动拆解成多个子任务，派出多个成员 Agent **同时并行工作**，最后汇总成一份整合报告。适合：
 
@@ -66,7 +72,7 @@ dsh **0.2.x 引入了两个破坏性变更**，导致所有基于 0.1.x 的桌�
 | 项目 | 上游 DreamToRiver v0.1.1 | 本版 v0.2.1 |
 |---|---|---|
 | 内置 dsh 内核 | 0.1.0-rc.6 | **0.2.3-alpha.4**（2026-12-05 GitHub 最新，含 2026-11 undici 安全修复要求的 Node ≥24.22.3） |
-| **多智能体团队** | 无 | ✅ **内置 Agent Teams 插件**（`@nanmicoder/dsh-agent-teams@0.1.32`），多 Agent 并行协作开箱即用 |
+| **多智能体团队** | 无 | ✅ 适配 Agent Teams 插件（`@nanmicoder/dsh-agent-teams@0.1.32`），一条命令安装，多 Agent 并行协作 |
 | token 认证适配 | ❌ 固定 URL，0.2.x 下白屏 | ✅ `main.js` URL 正则捕获完整 `?token=` 地址（含单测验证 0.1.x/0.2.x 双兼容） |
 | 浏览器双开 | dsh 默认拉起系统浏览器 | ✅ spawn 增加 `--no-open`，桌面壳场景禁止双开 |
 | 内置 Node | 24（旧 minor） | 24.22.3 |
@@ -143,7 +149,7 @@ npm run dist        # 产物: dist/DeepSeek-Harness-Setup-<version>.exe
 
 - [DreamToRiver/deepseek-harness-desktop](https://github.com/DreamToRiver/deepseek-harness-desktop) —— 本项目基于其架构与代码修改，核心贡献（stdout URL 解析、托盘、生命周期管理、NSIS 向导）均来自原作者
 - [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) —— 上游 Agent 运行时（MIT）
-- [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams) —— 多智能体团队插件（本版预装）
+- [NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams) —— 多智能体团队插件（本版适配）
 - [huanshi2/dsh-desktop](https://github.com/huanshi2/dsh-desktop)、[huangj17/deepseek-harness-desktop](https://github.com/huangj17/deepseek-harness-desktop) —— 社区同类项目，选型调研参考
 
 ## 许可说明
